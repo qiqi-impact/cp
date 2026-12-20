@@ -6,12 +6,39 @@
 
 using namespace std;
 using ll = long long;
-using ld = long double;
+using db = long double;
+using str = string;
+
+#define tcT template<class T
+#define tcTU tcT, class U
+// ^ lol this makes everything look weird but I'll try it
+tcT> using V = vector<T>;
+tcT, size_t SZ> using AR = array<T,SZ>;
+struct chash { // splitmix64, randomized per run
+	static uint64_t splitmix64(uint64_t x) {
+		x += 0x9e3779b97f4a7c15;
+		x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;
+		x = (x ^ (x >> 27)) * 0x94d049bb133111eb;
+		return x ^ (x >> 31);
+	}
+	size_t operator()(uint64_t x) const {
+		static const uint64_t FIXED = chrono::steady_clock::now().time_since_epoch().count();
+		return splitmix64(x + FIXED);
+	}
+};
+tcTU, class H = chash> using UM = unordered_map<T,U,H>;
+using umi = UM<int,int>;
+using uml = UM<ll,ll>;
+
+
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vll = vector<ll>;
 using vvll = vector<vll>;
-using pii = pair<int, int>;
+
+using pi = pair<int,int>;
+using pl = pair<ll,ll>;
+using pd = pair<db,db>;
 
 namespace output {
 	void pr(int x) { cout << x; }
