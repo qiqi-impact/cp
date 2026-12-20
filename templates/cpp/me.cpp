@@ -130,13 +130,8 @@ void solve() {
 
 int main() {
     cin.tie(0)->sync_with_stdio(false);
-	// V<tuple<int,str,pi>> x(1, {3, "a", pi(1, 2)});
-	// x.pb();
-	umi m;
-	m[2] = 3;
-	pr(m);
-    // int t;
-    // cin >> t;
-    // while (t--) solve();
-    // return 0;
+    int t;
+    cin >> t;
+    while (t--) solve();
+    return 0;
 }
