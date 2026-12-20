@@ -3,6 +3,8 @@
 #define sz(x) int((x).size())
 #define pb push_back
 #define all(x) (x).begin(), (x).end()
+#define lb lower_bound
+#define ub upper_bound
 
 using namespace std;
 using ll = long long;
@@ -30,7 +32,6 @@ tcTU, class H = chash> using UM = unordered_map<T,U,H>;
 using umi = UM<int,int>;
 using uml = UM<ll,ll>;
 
-
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vll = vector<ll>;
@@ -39,6 +40,13 @@ using vvll = vector<vll>;
 using pi = pair<int,int>;
 using pl = pair<ll,ll>;
 using pd = pair<db,db>;
+
+tcT> int lwb(V<T>& a, const T& b) { return int(lb(all(a),b)-bg(a)); }
+tcT> int upb(V<T>& a, const T& b) { return int(ub(all(a),b)-bg(a)); }
+
+// loops
+#define FOR(i,a,b) for (int i = (a); i < (b); ++i)
+#define F0R(i,a) FOR(i,0,a)
 
 // bitwise ops
 // also see https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html
@@ -125,7 +133,6 @@ namespace output {
 using namespace output;
 
 void solve() {
-    
 }
 
 int main() {
