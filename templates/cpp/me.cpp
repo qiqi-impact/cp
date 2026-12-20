@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 
-#define sz(x) (x).size()
+#define sz(x) int((x).size())
 #define pb push_back
 #define all(x) (x).begin(), (x).end()
 
@@ -40,6 +40,34 @@ using pi = pair<int,int>;
 using pl = pair<ll,ll>;
 using pd = pair<db,db>;
 
+// bitwise ops
+// also see https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html
+constexpr int pct(int x) { return __builtin_popcount(x); } // # of bits set
+constexpr int bits(int x) { // assert(x >= 0); // make C++11 compatible until USACO updates ...
+	return x == 0 ? 0 : 31-__builtin_clz(x); } // floor(log2(x)) 
+
+tcTU> T fstTrue(T lo, T hi, U f) {
+	++hi; assert(lo <= hi); // assuming f is increasing
+	while (lo < hi) { // find first index such that f is true 
+		T mid = lo+(hi-lo)/2;
+		f(mid) ? hi = mid : lo = mid+1; 
+	} 
+	return lo;
+}
+tcTU> T lstTrue(T lo, T hi, U f) {
+	--lo; assert(lo <= hi); // assuming f is decreasing
+	while (lo < hi) { // find first index such that f is true 
+		T mid = lo+(hi-lo+1)/2;
+		f(mid) ? lo = mid : hi = mid-1;
+	} 
+	return lo;
+}
+tcT> void remDup(vector<T>& v) { // sort and remove duplicates
+	sort(all(v)); v.erase(unique(all(v)),end(v)); }
+tcTU> void erase(T& t, const U& u) { // don't erase
+	auto it = t.find(u); assert(it != end(t));
+	t.erase(it); } // element that doesn't exist from (multi)set
+
 namespace output {
 	void pr(int x) { cout << x; }
 	void pr(long x) { cout << x; }
@@ -49,21 +77,32 @@ namespace output {
 	void pr(unsigned long long x) { cout << x; }
 	void pr(float x) { cout << x; }
 	void pr(double x) { cout << x; }
-	void pr(ld x) { cout << x; }
+	void pr(db x) { cout << x; }
 	void pr(char x) { cout << x; }
 	void pr(const char* x) { cout << x; }
 	void pr(const string& x) { cout << x; }
 	void pr(bool x) { pr(x ? "true" : "false"); }
+	void pr(short x) { cout << x; }
+	void pr(unsigned short x) { cout << x; }
+	void pr(unsigned char x) { cout << (int)x; }
 	template<class T> void pr(const complex<T>& x) { cout << x; }
-	
+
+	// 1) declare every template overload first
 	template<class T1, class T2> void pr(const pair<T1,T2>& x);
+	template<class... Ts> void pr(const tuple<Ts...>& t);
 	template<class T> void pr(const T& x);
-	
+
+	// 2) then define them, in any order
 	template<class T, class... Ts> void pr(const T& t, const Ts&... ts) { 
 		pr(t); pr(ts...); 
 	}
 	template<class T1, class T2> void pr(const pair<T1,T2>& x) { 
 		pr("{",x.first,", ",x.second,"}"); 
+	}
+	template<class... Ts> void pr(const tuple<Ts...>& t) {
+		pr("{"); int i = 0;
+		apply([&](const auto&... a) { ((pr(i++ ? ", " : ""), pr(a)), ...); }, t);
+		pr("}");
 	}
 	template<class T> void pr(const T& x) { 
 		pr("{"); // const iterator needed for vector<bool>
@@ -91,8 +130,13 @@ void solve() {
 
 int main() {
     cin.tie(0)->sync_with_stdio(false);
-    int t;
-    cin >> t;
-    while (t--) solve();
-    return 0;
+	// V<tuple<int,str,pi>> x(1, {3, "a", pi(1, 2)});
+	// x.pb();
+	umi m;
+	m[2] = 3;
+	pr(m);
+    // int t;
+    // cin >> t;
+    // while (t--) solve();
+    // return 0;
 }
